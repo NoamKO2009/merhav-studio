@@ -3,7 +3,7 @@
 (()=>{
 'use strict';
 const WA='972585888590';
-const MAIL='noam.kabareti@gmail.com';
+const MAIL='merhavstudio.il@gmail.com';
 
 // btn: d=הורדה, a=פתיחה בדפדפן, w=וואטסאפ, v=סרטון, m=מייל
 const T=[
