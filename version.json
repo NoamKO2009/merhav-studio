@@ -1,0 +1,48 @@
+{
+  "build": 1,
+  "shell_min": "1.1.0",
+  "date": "2026-12-12T00:16:41.366Z",
+  "notes": "גרסה ראשונה עם עדכונים אוטומטיים",
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "aaf1d93f44046cb787dd52a8ff45a46235aad739314dbcc5e6948ea7d1168e55",
+      "size": 56572
+    },
+    {
+      "path": "app.js",
+      "sha256": "f371d964132df624ec541386d35d69244114350458a9a37ccc8ac88f1d4b1a8e",
+      "size": 361534
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "07a4f021da686d4fc0f710a1d933c7eed1cec9b67a4859466577de25778fe066",
+      "size": 568
+    },
+    {
+      "path": "icon-192.png",
+      "sha256": "3710524c92cfffae9e72e623779d6758bf3ae09dd193b920ea3ffc51dbb19e5a",
+      "size": 26245
+    },
+    {
+      "path": "icon-512.png",
+      "sha256": "74cceeb8581c2679a0744c342be3c82023ac651d008b7b66ac8c94181a39dcdc",
+      "size": 134443
+    },
+    {
+      "path": "icon-maskable.png",
+      "sha256": "89cde05dd99b0b282c51e3a1feb5773cf0de9ae37797fa1a469520b8d1362476",
+      "size": 117960
+    },
+    {
+      "path": "lib/RoomEnvironment.js",
+      "sha256": "251b4e779abb5b432f99a326878fe239747c1fe55f390933085fc3deb20d2cea",
+      "size": 3718
+    },
+    {
+      "path": "lib/three.min.js",
+      "sha256": "f34446bf875b5fb0dcd93819ffe1d9e182d46634ee855f5d904c6c4ac7cdbc95",
+      "size": 607784
+    }
+  ]
+}

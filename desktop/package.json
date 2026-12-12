@@ -1,0 +1,68 @@
+{
+  "name": "merhav-studio",
+  "productName": "Merhav Studio",
+  "version": "1.1.0",
+  "description": "מרחב סטודיו – תכנון מטבחים בתלת־ממד למעצבים",
+  "author": "Merhav Studio",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "node prepare.js && electron .",
+    "dist:win": "node prepare.js && electron-builder --win dir --x64 && node make-installer.js",
+    "dist:mac": "node prepare.js && electron-builder --mac dmg",
+    "dist:linux": "node prepare.js && electron-builder --linux AppImage",
+    "publish-update": "node publish-update.js"
+  },
+  "build": {
+    "appId": "com.merhav.studio",
+    "productName": "Merhav Studio",
+    "copyright": "Merhav Studio",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "build/icon.ico",
+      "build/icon512.png"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "dir"
+      ],
+      "artifactName": "MerhavStudio-Setup-${version}.${ext}",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "מרחב סטודיו",
+      "uninstallDisplayName": "מרחב סטודיו",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.graphics-design",
+      "artifactName": "MerhavStudio-${version}.${ext}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Graphics"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "updateShellMin": "1.1.0"
+}
