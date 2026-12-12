@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מרחב סטודיו · תכנון מטבחים בתלת־ממד</title>
+<meta name="description" content="מרחב סטודיו – תוכנה לתכנון מטבחים בתלת־ממד למעצבים ולחברות מטבחים. מתכננים מול הלקוח, מקבלים מחיר ורשימת חזיתות לייצור. הורדה ל־Windows או עבודה בדפדפן.">
+<meta property="og:title" content="מרחב סטודיו · תכנון מטבחים בתלת־ממד">
+<meta property="og:description" content="מתכננים את המטבח מול הלקוח, ויוצאים מהפגישה עם תוכנית מוכנה לייצור.">
+<meta property="og:image" content="thumb.jpg">
+<link rel="icon" href="app/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#16171a,#ecebe7);--mute:light-dark(#5f5c57,#a7a39c);--stone:light-dark(#f3f0ea,#17181b);--line:light-dark(#e2ddd4,#2d2e32);--card:light-dark(#ffffff,#1c1d20);--gold:#c49a62;--goldT:light-dark(#86592c,#dcb87f);--night:#131418;--nink:#f2efe9;--nmute:#b3aea5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Heebo,serif;line-height:1.08;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(34px,5vw,56px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:22px}
+p{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.stone{background:var(--stone)}
+.dark{background:var(--night);color:var(--nink)}
+.dark .lead,.dark .mute{color:var(--nmute)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:linear-gradient(135deg,#e2c08b,#b07c45);color:#17120b;font:700 16px Heebo,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 24px rgba(176,124,69,.28)}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:none;border:1.5px solid currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--nink);border-bottom:1px solid rgba(255,255,255,.08);padding-inline:max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.logo svg{width:38px;height:38px}
+.logo span{font:700 22px "Frank Ruhl Libre",serif;line-height:1}
+.logo small{display:block;font:500 12px Heebo,sans-serif;color:var(--nmute);margin-top:3px}
+.nav{display:flex;gap:22px;margin-inline-start:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--nmute)}.nav a:hover{color:var(--nink)}
+.top .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:920px){.nav{display:none}.top .btn{margin-inline-start:auto}}
+.hero{padding-top:clamp(34px,5vw,64px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1 span{color:#e0bf8a}
+.hero .lead{margin-top:18px}
+.hact{display:grid;gap:16px;justify-items:start}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:0;color:var(--nmute);font-size:15px}
+.facts li::before{content:"✓";color:#e0bf8a;margin-inline-end:6px}
+.vid{position:relative;margin-top:clamp(26px,4vw,44px);border-radius:22px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(224,191,138,.25)}
+.vid video{width:100%;height:100%;display:block;object-fit:cover}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.45));border:0;cursor:pointer;color:#fff;padding:0}
+.play span{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 26px 0 30px;border-radius:999px;background:rgba(19,20,24,.78);backdrop-filter:blur(8px);font:700 18px Heebo,sans-serif;border:1px solid rgba(224,191,138,.5)}
+.play svg{width:24px;height:24px;color:#e0bf8a}
+.play[hidden]{display:none}
+.vcap{margin-top:14px;color:var(--nmute);font-size:15px}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr);align-items:start}}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line)}
+.figs div{padding:26px 20px 24px;border-inline-start:1px solid var(--line)}
+.figs div:first-child{border-inline-start:0}
+.figs b{display:block;font:900 clamp(44px,5vw,64px)/1 "Frank Ruhl Libre",serif;color:var(--goldT)}
+.figs span{display:block;margin-top:10px;color:var(--mute);font-size:15.5px}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-inline-start:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(26px,4vw,44px)}
+@media(max-width:820px){.shead{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.step .pic{aspect-ratio:16/10;background:#e9e4dc;overflow:hidden}
+.step .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.step .tx{padding:20px 22px 24px;display:grid;gap:8px}
+.step .n{font-size:14px;color:var(--goldT);font-weight:700}
+.step p{color:var(--mute);font-size:16px}
+.chat{height:100%;background:#ece5da;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#17181b}
+.chat .bar{display:flex;align-items:center;gap:8px;font-weight:700;color:#3d3a35}
+.chat .bar i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#e2c08b,#b07c45)}
+.msg{background:#dcf3d8;border-radius:14px 14px 14px 4px;padding:10px 12px;line-height:1.5;align-self:flex-start;max-width:92%;position:relative}
+.msg.in{background:#fff;border-radius:14px 14px 4px 14px;align-self:flex-end}
+.msg .t{display:block;text-align:end;font-size:12px;color:#6f6c66;margin-top:2px}
+.pnote{margin-top:14px;font-size:14px;color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+@media(max-width:900px){.split,.split.rev{grid-template-columns:minmax(0,1fr)}}
+.sheet{margin:0;background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(30,25,18,.12);overflow:hidden}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px;align-items:start}
+.prod .card{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 14px 40px rgba(30,25,18,.12)}
+@media(max-width:560px){.prod{grid-template-columns:minmax(0,1fr)}.prod .card{max-width:240px}}
+.ticks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.ticks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px}
+.ticks li::before{content:"";width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#c49a62 0 4px,transparent 5px),color-mix(in srgb,#c49a62 18%,transparent)}
+.ticks b{display:block}
+.ticks span{color:var(--mute);font-size:16px}
+.dark .ticks span{color:var(--nmute)}
+.walls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:clamp(26px,4vw,40px)}
+.walls figure{margin:0;border-radius:16px;overflow:hidden;background:#fff}
+.walls figcaption{padding:12px 16px;font-size:15px;color:#4a4741;background:#f6f3ee;border-top:1px solid #e6e0d6}
+@media(max-width:820px){.walls{grid-template-columns:minmax(0,1fr)}}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(30,25,18,.14)}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:clamp(24px,4vw,40px)}
+.feat div{background:var(--bg);padding:22px 20px 24px;display:grid;gap:6px;align-content:start}
+.feat svg{width:30px;height:30px;stroke:var(--goldT);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.feat h3{font-size:20px}
+.feat p{color:var(--mute);font-size:15.5px}
+@media(max-width:980px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feat.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.feat.f3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.feat{grid-template-columns:minmax(0,1fr)}}
+.adm ol{margin:20px 0 0;padding-inline-start:22px;display:grid;gap:10px;color:var(--mute)}
+.adm ol li::marker{color:var(--goldT);font-weight:700}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,4vw,60px);align-items:center}
+@media(max-width:860px){.price{grid-template-columns:minmax(0,1fr)}}
+.pcard{background:var(--night);color:var(--nink);border-radius:22px;padding:28px;display:grid;gap:16px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.pline{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.pline h3{font-size:20px}
+.pline .v{font:700 clamp(30px,3.4vw,40px) "Frank Ruhl Libre",serif;color:#e0bf8a;white-space:nowrap}
+.pline .v small{font:500 14px Heebo,sans-serif;color:var(--nmute)}
+.pcard ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--nmute);font-size:15.5px}
+.pcard li::before{content:"✓";color:#e0bf8a;margin-inline-end:8px}
+.faq{max-width:860px;margin:clamp(24px,4vw,40px) auto 0;display:grid;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:700;min-height:56px;display:flex;align-items:center;list-style:none;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-inline-start:auto;font:500 24px Heebo;color:var(--goldT)}
+.faq details[open] summary::after{content:"−"}
+.faq p{padding:0 0 18px;color:var(--mute)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:start}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.contact .lead{margin-top:14px}
+form{background:#1c1d22;border:1px solid rgba(224,191,138,.22);border-radius:22px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+form label{display:grid;gap:6px;font-size:15px;color:var(--nmute)}
+form .full{grid-column:1/-1}
+input,textarea{font:16px Heebo,sans-serif;color:var(--nink);background:#26272c;border:1px solid #3a3b41;border-radius:12px;min-height:48px;padding:10px 14px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.factions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#fmsg{font-size:15px}#fmsg.ok{color:#9fdc9a}#fmsg.err{color:#ffb0a0}
+.privacy{grid-column:1/-1;font-size:13px;color:var(--nmute)}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+.wa{background:#1f8f4e;color:#fff;box-shadow:none}
+.inbox{margin-top:36px;background:#1c1d22;border-radius:18px;padding:20px;border:1px solid #33343a}
+.inbox h3{font-size:20px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.inbox h3 small{font:500 13px Heebo,sans-serif;color:var(--nmute)}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid #33343a;vertical-align:top}
+th{color:var(--nmute);font-weight:500;font-size:14px}
+.nw{white-space:nowrap}
+.empty{color:var(--nmute);font-size:15px;margin-top:10px}
+footer{background:var(--night);color:var(--nmute);border-top:1px solid rgba(255,255,255,.08);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #33343a}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--nmute)}.stack td:empty{display:none}}
+
+.dlg2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:clamp(24px,4vw,40px)}
+@media(max-width:860px){.dlg2{grid-template-columns:minmax(0,1fr)}}
+.dcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:clamp(20px,3vw,30px);display:grid;gap:12px;align-content:start}
+.dcard.main{background:linear-gradient(160deg,rgba(201,160,99,.16),rgba(255,255,255,.04));border-color:rgba(201,160,99,.45)}
+.dcard h3{font-size:clamp(24px,3vw,30px);color:#fff}
+.dtag{font-size:13px;font-weight:700;color:#dcb87f}
+.dl-l{margin:0;padding-inline-start:20px;color:rgba(255,255,255,.75);display:grid;gap:4px}
+.dcard .btn{justify-self:start;margin-top:6px}
+.dnote{margin:0;font-size:14px;color:rgba(255,255,255,.6)}
+.dprog{display:grid;gap:6px}.dprog[hidden]{display:none}
+.dbar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.dbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c79b69,#e6c48f);transition:width .2s}
+#dpl{font-size:13px;color:rgba(255,255,255,.65);font-variant-numeric:tabular-nums}
+.dhow{font-size:14.5px;color:rgba(255,255,255,.75)}.dhow summary{cursor:pointer;color:#dcb87f;font-weight:700}.dhow ol{margin:8px 0 0;padding-inline-start:20px;display:grid;gap:4px}
+.cact{display:grid;gap:14px;align-content:center}.cact .row{display:flex;gap:10px;flex-wrap:wrap}.cact #direct:empty{display:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top" aria-label="מרחב סטודיו">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2d33"/><stop offset="1" stop-color="#0e0f12"/></linearGradient><linearGradient id="lgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dcaa"/><stop offset=".55" stop-color="#c9a063"/><stop offset="1" stop-color="#8f6534"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lb)"/><rect x=".6" y=".6" width="38.8" height="38.8" rx="10.4" fill="none" stroke="url(#lgd)" stroke-opacity=".5" stroke-width="1.2"/><path d="M9 25V14l11-6v11z" fill="url(#lgd)" fill-opacity=".2"/><path d="M20 19V8l11 6v11z" fill="url(#lgd)" fill-opacity=".38"/><path d="M9 25l11-6 11 6-11 6z" fill="url(#lgd)"/><path d="M9 25V14l11-6 11 6v11M20 19V8" fill="none" stroke="url(#lgd)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>מרחב סטודיו<small>תכנון מטבחים בתלת־ממד</small></span>
+  </a>
+  <nav class="nav" aria-label="ניווט">
+    <a href="#how">איך זה עובד</a><a href="#prod">מוכן לייצור</a><a href="#walls">הסיכום</a><a href="#prices">המחירון שלכם</a><a href="#download">הורדה</a><a href="#pricing">מחיר</a><a href="#faq">שאלות</a>
+  </nav>
+  <a class="btn" href="#download">הורדה חינם</a>
+</div></header>
+
+<main id="top">
+<section class="hero band dark">
+  <div class="wrap">
+    <div class="hgrid">
+      <div>
+        <h1>מתכננים את המטבח מול הלקוח, בתלת־ממד. <span>יוצאים מהפגישה עם תוכנית מוכנה לייצור.</span></h1>
+        <p class="lead">כלי תכנון למעצבים ולצוות המכירות בחברת המטבחים, עם הלוגו והמחירון שלכם. אתם בונים את המטבח, הלקוח יושב לידכם ורואה כל שינוי מיד, ובסוף יש מחיר ומידות של כל דלת ומגירה.</p>
+      </div>
+      <div class="hact">
+        <div class="row">
+          <a class="btn" href="#download">הורדה ל־Windows</a>
+          <a class="btn ghost" href="app/" target="_blank" rel="noopener">לנסות עכשיו בדפדפן</a>
+        </div>
+        <ul class="facts"><li>Windows או דפדפן</li><li>מתעדכן לבד</li><li>עברית מלאה</li></ul>
+      </div>
+    </div>
+    <div class="vid">
+      <video id="v" src="promo.mp4" poster="img/poster.jpg" preload="metadata" playsinline controls></video>
+      <button class="play" id="vp" type="button" aria-label="הפעלת הסרטון"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>צפו בסרטון · 55 שניות</span></button>
+    </div>
+    <p class="vcap">כך זה נראה אצל המעצב: מגדירים חדר, מוסיפים ארונות, מחליפים גוונים וחזיתות, ושולחים ללקוח את הסיכום והמחיר.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-block:clamp(28px,4vw,48px)">
+  <div class="wrap figs">
+    <div><b>73</b><span>פריטים בקטלוג: מטבח, סלון וחדר שינה</span></div>
+    <div><b>33</b><span>גווני ארונות בשמות, ועוד כל צבע שרוצים</span></div>
+    <div><b>17</b><span>סוגי אבן ומשטחי עבודה</span></div>
+    <div><b>7</b><span>גימורים: מט, מבריק, פורניר, פלוטד וזכוכית</span></div>
+  </div>
+</section>
+
+<section class="band" style="padding-block:0 clamp(40px,5vw,64px)">
+  <div class="wrap">
+    <h2>איפה עובדים עם זה</h2>
+    <div class="feat f3">
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>באולם התצוגה</h3><p>הלקוח יושב מולכם, ואתם בונים את המטבח שלו על המסך הגדול.</p></div>
+      <div><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg><h3>בביקור אצל הלקוח</h3><p>מודדים את החדר, ומתכננים על הטאבלט או המחשב הנייד באותו ביקור.</p></div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><h3>בשיחת וידאו</h3><p>משתפים מסך, והלקוח רואה כל שינוי מהבית.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band stone" id="how">
+  <div class="wrap">
+    <div class="shead">
+      <h2>שלושה צעדים, מהפגישה ועד הנגרייה</h2>
+      <p class="lead">במקום סקיצה ביד ותוכנה כבדה, בונים את המטבח בפגישה אחת. הלקוח מבקש עוד מגירה, גוון אחר או אי ארוך יותר, ורואה את זה על המסך תוך שניות.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="pic"><img src="img/fronts.webp" alt="עריכת ארון בתלת־ממד: ידיות זהב, אורך ידית ומידות לייצור" loading="lazy"></div>
+        <div class="tx"><span class="n">צעד ראשון</span><h3>מתכננים מול הלקוח</h3><p>גוררים ארונות, אי, כיור ומכשירים. מחליפים גוון, משטח וידיות בזמן שהלקוח מסתכל, ומחלקים כל ארון למגירות ודלתות.</p></div>
+      </article>
+      <article class="step">
+        <div class="pic"><img src="img/quote.webp" alt="דף הסיכום: תוכנית מלמעלה, הדמיה ופרטי הלקוח" loading="lazy"></div>
+        <div class="tx"><span class="n">צעד שני</span><h3>הסיכום והמחיר מוכנים</h3><p>תוכנית, הדמיה, חזית במידות לכל קיר ומחיר לפי המחירון שלכם, כולל מע״מ ותוקף הצעה. בלי לשבת אחר כך על חישובים.</p></div>
+      </article>
+      <article class="step">
+        <div class="pic"><div class="chat" aria-label="דוגמה להודעת וואטסאפ שהחברה שולחת ללקוח">
+          <div class="bar"><i></i>משפחת כהן · מטבח</div>
+          <div class="msg">שלום משפחת כהן,<br>מצורף סיכום התכנון שעשינו יחד:<br>14 ארונות · אי 240 ס״מ · 29 חזיתות<br><b>סה״כ משוער כולל מע״מ: ₪45,800</b><span class="t">10:42</span></div>
+          <div class="msg in">מהמם, תודה! מתי אפשר לתאם מדידה?<span class="t">10:44</span></div>
+        </div></div>
+        <div class="tx"><span class="n">צעד שלישי</span><h3>ההצעה אצל הלקוח</h3><p>לוחצים "שליחה ללקוח", והמידות והמחיר אצלו בוואטסאפ. את דף הסיכום המלא, עם ההדמיה והשרטוטים, שומרים כ־PDF ומצרפים.</p></div>
+      </article>
+    </div>
+    <p class="pnote">ההודעה בצעד השלישי היא דוגמה להמחשה.</p>
+  </div>
+</section>
+
+<section class="band" id="prod">
+  <div class="wrap split">
+    <div class="prod">
+      <figure class="sheet"><img src="img/cut.webp" alt="רשימת חזיתות לייצור: סוג, רוחב × גובה, צבע וגימור וכמות לכל קבוצה" loading="lazy"></figure>
+      <figure class="card"><img src="img/card.webp" alt="כרטיס ארון בסיכום: שרטוט חזית במידות ופירוט דלתות" loading="lazy"></figure>
+    </div>
+    <div>
+      <h2>מוכן לייצור, לא רק יפה</h2>
+      <p class="lead" style="margin-top:14px">כל חזית שהמעצב מתכנן נכנסת לרשימה מסודרת לנגרייה. בלי לחשב מחדש ובלי להעתיק מידות ביד.</p>
+      <ul class="ticks">
+        <li><span><b>מידה לכל דלת ומגירה</b><span>רוחב × גובה בס״מ, עם המרווחים, לכל ארון.</span></span></li>
+        <li><span><b>צבע וגימור עם קוד</b><span>שם הגוון, קוד הצבע וסוג הגימור, מקובצים לפי מידה.</span></span></li>
+        <li><span><b>ידיות לפי ארון</b><span>סוג, כיוון, אורך ומרחק מהקצה. או פרופיל גולה בלי ידיות.</span></span></li>
+        <li><span><b>שרטוט חזית לכל ארון</b><span>בכרטיס של כל פריט, עם קווי מידה.</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="walls">
+  <div class="wrap">
+    <div class="shead" style="margin-bottom:0">
+      <h2>חזית במידות לכל קיר</h2>
+      <p class="lead">כמו שרטוט של מתכנן: ארונות ממוספרים, רוחב וגובה, גובה מהרצפה ואורך כולל. ולידו אותו קיר בתלת־ממד.</p>
+    </div>
+    <div class="walls">
+      <figure><img src="img/elev.webp" alt="שרטוט חזית של הקיר האחורי עם מידות לכל ארון" loading="lazy"><figcaption>שרטוט חזית: קיר אחורי, 470 ס״מ</figcaption></figure>
+      <figure><img src="img/w3.webp" alt="אותו קיר בתלת־ממד עם מספרי הארונות ומידותיהם" loading="lazy"><figcaption>אותו קיר בתלת־ממד, עם המספרים מהשרטוט</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band stone">
+  <div class="wrap split rev">
+    <div>
+      <h2>כל גוון שהלקוח מבקש</h2>
+      <p class="lead" style="margin-top:14px">הלקוח אומר "משהו בין ירוק לאפור", ואתם מראים לו את זה על המטבח שלו. פלטה של גוונים בשמות מוכרים, מסודרת לפי משפחות, ואפשרות לבחור כל צבע אחר.</p>
+      <ul class="ticks">
+        <li><span><b>33 גווני ארונות</b><span>לבנים ושמנת, בז׳ וסהרה, חומים, אפורים, כחולים וירוקים.</span></span></li>
+        <li><span><b>25 גווני קירות</b><span>וגובה תקרה לפי החדר האמיתי.</span></span></li>
+        <li><span><b>ויטרינות</b><span>גוף בעץ או בצבע, ומסגרת זכוכית בשחור, זהב, ברונזה או נירוסטה.</span></span></li>
+        <li><span><b>בלחיצה אחת לכל המטבח</b><span>גוון, גימור, ידיות וכיוון הידיות לכל הארונות יחד.</span></span></li>
+      </ul>
+    </div>
+    <div class="shot"><img src="img/colors.webp" alt="הגדרות כל הארונות: פלטת גוונים בשמות, גימורים וידיות" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>מה עוד יש בפנים</h2>
+    <div class="feat">
+      <div><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 13l4-2 4 2-4 2z"/></svg><h3>המיתוג שלכם</h3><p>לוגו, שם החברה וצבע המותג בכותרת ובדף הסיכום.</p></div>
+      <div><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14M11 6h2M11 12h2M11 18h2"/></svg><h3>חזיתות לפי בחירה</h3><p>מגירות ודלתות בכל חלוקה, וקו חלוקה שגוררים למקום.</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 1 3.5 10.9V17h-7v-3.1A6 6 0 0 1 12 3zM9.5 20h5"/></svg><h3>תאורה ומצב לילה</h3><p>לד מתחת לארונות, ויטרינה מוארת, צוקל ומנורות.</p></div>
+      <div><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6l-3 6M12 14l3 6M8 11h8"/></svg><h3>סיור בגובה העיניים</h3><p>מכניסים את הלקוח לתוך המטבח, כאילו הוא כבר בנוי.</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/></svg><h3>תוכנית מלמעלה</h3><p>מבט תכנית עם מידות הקירות ומשולש העבודה.</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><h3>נשמר אוטומטית</h3><p>כל פרויקט נשמר, וממשיכים ממנו בפגישה הבאה.</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/></svg><h3>שליחה בוואטסאפ</h3><p>סיכום עם מידות ומחיר ישר לטלפון של הלקוח.</p></div>
+      <div><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><h3>בכל מכשיר</h3><p>בדפדפן, בלי להתקין: מחשב, טאבלט או טלפון.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band stone" id="prices">
+  <div class="wrap split adm">
+    <div>
+      <h2>המחירון נשאר שלכם</h2>
+      <p class="lead" style="margin-top:14px">דף ניהול נעול בקוד, שבו קובעים פעם אחת את המחירים ואת פרטי העסק. המעצבים עובדים לפיו, ורק מי שיש לו קוד משנה אותו.</p>
+      <ol>
+        <li>מחיר למטר אורך לפי סוג ארון: תחתון, עליון, גבוה, אי.</li>
+        <li>מחיר למ״ר שיש לכל סוג משטח, ותוספת לכל מגירה.</li>
+        <li>פרטי העסק, לוגו, צבע, מספר וואטסאפ לפניות ותוקף הצעה.</li>
+        <li>שומרים קובץ חברה אחד, וכל המעצבים עובדים עם אותם מחירים.</li>
+      </ol>
+    </div>
+    <div class="shot"><img src="img/admin.webp" alt="דף המחירון וההגדרות: פרטי העסק, לוגו, צבע מותג ומחירי ארונות" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band dark" id="download">
+  <div class="wrap">
+    <div class="shead" style="margin-bottom:0">
+      <h2>מתחילים לתכנן היום</h2>
+      <p class="lead">התקנה במחשב Windows, או עבודה ישר מהדפדפן. מתעדכן לבד כשיש שיפורים.</p>
+    </div>
+    <div class="dlg2">
+      <div class="dcard main">
+        <span class="dtag">Windows 10 / 11 · גרסה 1.1.0</span>
+        <h3>אפליקציית מחשב</h3>
+        <ul class="dl-l"><li>אייקון בשולחן העבודה וחלון משלה</li><li>פרופיל לכל מעצב, והעבודות נשמרות בתיקייה שלו</li><li>שמירת PDF ללקוח בלחיצה</li><li>עובדת גם בלי אינטרנט, ומתעדכנת לבד</li></ul>
+        <button class="btn" id="dlw" type="button">הורדה ל־Windows · 112MB</button>
+        <div class="dprog" id="dprog" hidden><div class="dbar"><i id="dbarI"></i></div><span id="dpl">מוריד…</span></div>
+        <p class="dnote" id="dmsg" role="status"></p>
+        <details class="dhow"><summary>איך מתקינים</summary><ol><li>פותחים את הקובץ שירד: <b>MerhavStudio-Setup-1.1.0.exe</b></li><li>אם מופיע "Windows protected your PC", לוחצים <b>More info</b> ואז <b>Run anyway</b>. זה קורה כי הקובץ עדיין לא חתום דיגיטלית.</li><li>לוחצים "הבא" עד הסוף, ופותחים את <b>מרחב סטודיו</b> משולחן העבודה.</li></ol></details>
+      </div>
+      <div class="dcard">
+        <span class="dtag">Mac, Windows ו־Linux · Chrome או Edge</span>
+        <h3>בדפדפן</h3>
+        <ul class="dl-l"><li>בלי להוריד כלום</li><li>אפשר להתקין כאפליקציה מהדפדפן, עם אייקון משלה</li><li>העבודות נשמרות בדפדפן של המחשב</li></ul>
+        <a class="btn ghost" href="app/" target="_blank" rel="noopener">פתיחה בדפדפן</a>
+        <p class="dnote">ב־Mac: פותחים ב־Chrome ולוחצים על אייקון ההתקנה בצד שורת הכתובת.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap price">
+    <div>
+      <h2>מחיר פשוט, בלי התחייבות ארוכה</h2>
+      <p class="lead" style="margin-top:14px">הקמה חד־פעמית ומנוי חודשי. אנחנו מכינים את הגרסה שלכם עם המיתוג והמחירון, ומעלים אותה לכתובת משלכם או לאתר הקיים.</p>
+      <p class="pnote">המחירים לפני מע״מ.</p>
+    </div>
+    <div class="pcard">
+      <div class="pline"><h3>הקמה ומיתוג</h3><span class="v" id="p_setup"></span></div>
+      <div class="pline"><h3>מנוי חודשי</h3><span class="v" id="p_month"></span></div>
+      <ul><li>לוגו, צבעים ומחירון של החברה</li><li>קישור אחד לכל המעצבים ואנשי המכירות</li><li>עדכונים ושיפורים שוטפים</li><li>תמיכה בוואטסאפ</li></ul>
+      <a class="btn" href="#contact" style="justify-self:start">לתיאום הדגמה</a>
+    </div>
+  </div>
+</section>
+
+<section class="band stone" id="faq">
+  <div class="wrap">
+    <h2 style="text-align:center">שאלות נפוצות</h2>
+    <div class="faq">
+      <details open><summary>מי עובד עם זה, המעצב או הלקוח?</summary><p>המעצב. אתם מתכננים, והלקוח יושב לידכם או בשיחת וידאו ורואה את המטבח שלו נבנה. בסוף שולחים לו את הסיכום והמחיר.</p></details>
+      <details><summary>צריך להתקין תוכנה?</summary><p>לא חובה. אפשר לעבוד ישר מהדפדפן, במחשב, בטאבלט ובטלפון, או להתקין את אפליקציית Windows. האפליקציה שומרת את העבודות של כל מעצב בתיקייה שלו, ומתעדכנת לבד.</p></details>
+      <details><summary>הנגרייה יכולה לעבוד מהסיכום?</summary><p>הסיכום כולל רשימת חזיתות עם מידה, גוון וגימור לכל דלת ומגירה, טבלת ידיות ושרטוט חזית לכל קיר. כדאי לאמת מידות בשטח לפני ייצור, כמו בכל תכנון.</p></details>
+      <details><summary>זה מחליף תוכנת שרטוט מקצועית?</summary><p>זה כלי לתכנון מהיר ולמכירה מול הלקוח, עם רשימת חזיתות ושרטוט חזית לכל קיר. בפרויקט מורכב אפשר להמשיך לתוכנה שלכם עם המידות מהסיכום.</p></details>
+      <details><summary>מי מעדכן את המחירים?</summary><p>אתם, בדף הניהול הנעול בקוד. שומרים קובץ חברה מעודכן, והמחירים החדשים מופיעים אצל כל המעצבים.</p></details>
+      <details><summary>המחיר בסיכום מחייב אותנו?</summary><p>לא. בדף הסיכום מופיעה הערה שאתם כותבים, למשל שהמחיר הוא הערכה ראשונית ונקבע סופית אחרי מדידה בשטח.</p></details>
+      <details><summary>איפה נשמרים הפרויקטים?</summary><p>בדפדפן של המכשיר שעליו מתכננים. אפשר לייצא פרויקט לקובץ ולפתוח אותו במחשב אחר, למשל מהמשרד לאולם התצוגה.</p></details>
+      <details><summary>זה מתאים רק למטבחים?</summary><p>המטבח הוא העיקר, אבל יש גם קטלוג לסלון ולחדר שינה, כולל ארונות בגדים.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact dark" id="contact">
+  <div class="wrap">
+    <div class="cgrid">
+      <div>
+        <h2>רוצים את זה עם הלוגו והמחירון שלכם?</h2>
+        <p class="lead">נכין לכם גרסה ממותגת עם המחירון של החברה, ונבנה איתכם מטבח לדוגמה.</p>
+      </div>
+      <div class="cact">
+        <div id="direct" class="row"></div>
+        <p class="dnote" id="cnone">בינתיים אפשר להוריד ולנסות בחינם.</p>
+        <div class="row"><a class="btn" href="#download">הורדה חינם</a><a class="btn ghost" href="app/" target="_blank" rel="noopener">לנסות בדפדפן</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <span>מרחב סטודיו · כלי תכנון מטבחים בתלת־ממד למעצבים ולחברות מטבחים</span>
+  <a href="https://github.com/NoamKO2009/merhav-studio" target="_blank" rel="noopener">קוד ועדכונים</a>
+</div></footer>
+
+<script>
+{
+'use strict';
+// Seller settings: fill these in to show a direct WhatsApp / email next to the form.
+const CONTACT={wa:'',mail:''};
+const PRICE={setup:1200,month:290};
+const $=id=>document.getElementById(id);
+const nis=n=>'₪'+Number(n).toLocaleString('he-IL');
+$('p_setup').innerHTML=nis(PRICE.setup)+' <small>פעם אחת</small>';
+$('p_month').innerHTML=nis(PRICE.month)+' <small>לחודש</small>';
+
+// video
+const v=$('v'),vp=$('vp');
+vp.addEventListener('click',()=>{vp.hidden=true;const p=v.play();if(p&&p.catch)p.catch(()=>{vp.hidden=false})});
+v.addEventListener('play',()=>{vp.hidden=true});
+v.addEventListener('ended',()=>{vp.hidden=false});
+
+// direct contact (fill CONTACT at the top to show WhatsApp / email buttons)
+const waNum=String(CONTACT.wa||'').replace(/\D/g,'').replace(/^0/,'972');
+if(waNum||CONTACT.mail){
+  $('cnone').hidden=true;const d=$('direct');
+  if(waNum){const a=document.createElement('a');a.className='btn wa';a.href='https://wa.me/'+waNum+'?text='+encodeURIComponent('שלום, אשמח לשמוע על מרחב סטודיו לחברת המטבחים שלנו');a.target='_blank';a.rel='noopener';a.textContent='שיחה בוואטסאפ';d.append(a)}
+  if(CONTACT.mail){const a=document.createElement('a');a.className='btn ghost';a.href='mailto:'+CONTACT.mail;a.textContent='שליחת מייל';d.append(a)}
+}
+
+// Windows download: the installer is stored in 4 parts (GitHub file size limit) and joined here
+const DL={name:'MerhavStudio-Setup-1.1.0.exe',total:116592808,sha:'dc9028a3efe71bb6300c163fe7c108fdce446061441377d0414fc657e91bcd13',parts:['download/setup-1.1.0.part0','download/setup-1.1.0.part1','download/setup-1.1.0.part2','download/setup-1.1.0.part3']};
+let dlUrl=null;
+const saveFile=()=>{const a=document.createElement('a');a.href=dlUrl;a.download=DL.name;document.body.append(a);a.click();a.remove()};
+$('dlw').addEventListener('click',async()=>{
+  const b=$('dlw'),m=$('dmsg');m.textContent='';
+  if(dlUrl){saveFile();return}
+  b.disabled=true;$('dprog').hidden=false;
+  const chunks=[];let got=0;
+  try{
+    for(const u of DL.parts){
+      const r=await fetch(u);if(!r.ok)throw new Error(u);
+      const rd=r.body.getReader();
+      for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;
+        const p=Math.min(100,got/DL.total*100);$('dbarI').style.width=p+'%';$('dpl').textContent='מוריד… '+Math.floor(p)+'% ('+Math.round(got/1048576)+' מתוך '+Math.round(DL.total/1048576)+'MB)'}
+    }
+    const blob=new Blob(chunks,{type:'application/octet-stream'});
+    if(blob.size!==DL.total)throw new Error('size');
+    $('dpl').textContent='בודק שהקובץ שלם…';
+    if(crypto&&crypto.subtle){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h!==DL.sha)throw new Error('hash')}
+    dlUrl=URL.createObjectURL(blob);$('dpl').textContent='הקובץ מוכן ✓';
+    saveFile();m.textContent='הקובץ נשמר בתיקיית ההורדות. פתחו אותו כדי להתקין.';b.textContent='שמירה שוב';
+  }catch(e){$('dprog').hidden=true;m.textContent='ההורדה נקטעה. בדקו את החיבור לאינטרנט ונסו שוב.'}
+  b.disabled=false;
+});
+}
+</script>
+</body>
+</html>
