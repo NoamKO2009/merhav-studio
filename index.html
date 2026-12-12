@@ -165,6 +165,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .dl-l{margin:0;padding-inline-start:20px;color:rgba(255,255,255,.75);display:grid;gap:4px}
 .dcard .btn{justify-self:start;margin-top:6px}
 .dnote{margin:0;font-size:14px;color:rgba(255,255,255,.6)}
+.dnote a{color:#e0bf8a;text-decoration:none}
 .dprog{display:grid;gap:6px}.dprog[hidden]{display:none}
 .dbar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.dbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c79b69,#e6c48f);transition:width .2s}
 #dpl{font-size:13px;color:rgba(255,255,255,.65);font-variant-numeric:tabular-nums}
@@ -422,7 +423,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 {
 'use strict';
 // Seller settings: fill these in to show a direct WhatsApp / email next to the form.
-const CONTACT={wa:'',mail:''};
+const CONTACT={wa:'0585888590',mail:'noam.kabareti@gmail.com',phone:'058-588-8590'};
 const PRICE={setup:1200,month:290};
 const $=id=>document.getElementById(id);
 const nis=n=>'₪'+Number(n).toLocaleString('he-IL');
@@ -441,6 +442,7 @@ if(waNum||CONTACT.mail){
   $('cnone').hidden=true;const d=$('direct');
   if(waNum){const a=document.createElement('a');a.className='btn wa';a.href='https://wa.me/'+waNum+'?text='+encodeURIComponent('שלום, אשמח לשמוע על מרחב סטודיו לחברת המטבחים שלנו');a.target='_blank';a.rel='noopener';a.textContent='שיחה בוואטסאפ';d.append(a)}
   if(CONTACT.mail){const a=document.createElement('a');a.className='btn ghost';a.href='mailto:'+CONTACT.mail;a.textContent='שליחת מייל';d.append(a)}
+  const t=document.createElement('p');t.className='dnote';t.innerHTML=(CONTACT.phone?'<a href="tel:'+waNum.replace(/^972/,'+972')+'" dir="ltr">'+CONTACT.phone+'</a>':'')+(CONTACT.phone&&CONTACT.mail?' · ':'')+(CONTACT.mail?'<a href="mailto:'+CONTACT.mail+'" dir="ltr">'+CONTACT.mail+'</a>':'');d.after(t);
 }
 
 // Windows download: the installer is stored in 4 parts (GitHub file size limit) and joined here
